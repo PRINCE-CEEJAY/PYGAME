@@ -31,7 +31,6 @@ while running:
     # render game here
     pygame.draw.circle(screen, "#033660", player_pos, 20)
 
-    dt = clock.tick(60) / 1000
 
     # move our circle
     keys = pygame.key.get_pressed()
@@ -43,8 +42,10 @@ while running:
         player_pos.x -= 300 * dt
     elif keys[pygame.K_RIGHT]:
         player_pos.x += 300 * dt
- 
 
+    # update the display
     pygame.display.update()
 
+    # set the clock/ delta time in seconds since the last frame
+    dt = clock.tick(60) / 1000
 
